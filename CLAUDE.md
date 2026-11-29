@@ -130,3 +130,13 @@ Piezas autónomas (no usan `ufv.css`; fuentes UFV desde Google Fonts).
 | Carpeta | Pieza | iframe |
 |---|---|---|
 | `unidades/` | Unidades temáticas con banners animados | 990 |
+
+### Página de cada unidad
+`unidades/unidad-N/index.html` → contenido de la página de Canvas «unidad-N» (a la que lleva cada tarjeta de `unidades/`). **Plantilla: `unidades/unidad-1/`** (29/11/2026); para otra unidad, copiar la carpeta y cambiar número, título, vídeo de cabecera y los textos y enlaces de las tarjetas.
+- Cabecera: el **GIF original de la unidad, sin tocar** (con su «Unidad N» y título dentro), convertido a MP4 (`media/cabecera.mp4`, 1050×250, ~0,24 MB frente a 5,2 MB del GIF) con imagen fija `media/cabecera.jpg` (segundo 4); bucle, se reproduce solo a la vista y queda fija con `prefers-reduced-motion`. Conversión: `ffmpeg -i cabecera.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 26 -an media/cabecera.mp4`.
+- Debajo: titular en Anton («Los géneros periodísticos») + «Estudia · Escucha · Repasa», y dos secciones numeradas con tarjetas horizontales (cuadro amarillo con icono, rótulo, título en Anton, una línea y acción): **01 Estudia** (blancas con filete amarillo: Presentación «Géneros periodísticos», creada por Javier de la Rosa · Dosier de la unidad «Géneros periodísticos. Distintas maneras de contar la realidad informativa») y **02 Escucha y repasa** (carbón: ACN Audio Podcast T1 E0 «Desafíos actuales del periodismo» · Cuaderno de la Unidad 1 en Gemini Notebook, con su logo).
+- Enlaces en `ENLACES` (claves `presentacion`, `dosier`, `podcast`, `cuaderno`; pestaña nueva); vacío = «Próximamente».
+
+| Carpeta | Pieza | iframe |
+|---|---|---|
+| `unidades/unidad-1/` | Unidad 1 · Los géneros periodísticos | 920 |
