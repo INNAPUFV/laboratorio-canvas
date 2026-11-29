@@ -178,6 +178,38 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     </a>
     </div>
   </section>
+
+  <!-- Video-repasos: los mismos vídeos que hicieron como quiz, para volver a habilitarlos más adelante.
+       Mientras el enlace esté vacío en ENLACES (vr0–vr2), la tarjeta dice «Próximamente». -->
+  <section aria-labelledby="s3">
+    <h2 class="seccion" id="s3"><span class="num">03</span>Repasa · Video-repasos</h2>
+    <div class="videos">
+    <a class="video" data-enlace="vr0">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="txt">
+        <span class="label">Video-repaso 0</span>
+        <h3>La estructura de la noticia</h3>
+        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </span>
+    </a>
+    <a class="video" data-enlace="vr1">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="txt">
+        <span class="label">Video-repaso 1</span>
+        <h3>La entradilla</h3>
+        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </span>
+    </a>
+    <a class="video" data-enlace="vr2">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="txt">
+        <span class="label">Video-repaso 2</span>
+        <h3>Cabeza de titulación</h3>
+        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </span>
+    </a>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -191,7 +223,10 @@ const ENLACES = {
   "ej2": "https://ufv-es.instructure.com/courses/70362/assignments/579027",   // Ejercicio 2 · Cabeza de titulación y entradilla
   "ej3": "https://ufv-es.instructure.com/courses/70362/assignments/579024",   // Ejercicio 3 · Jerarquización y ordenación lógica
   "ej4": "https://ufv-es.instructure.com/courses/70362/assignments/579010",   // Ejercicio 4 · Cobertura de una rueda de prensa
-  "ej5": "https://ufv-es.instructure.com/courses/70362/assignments/579014"    // Ejercicio 5 · Cobertura informativa
+  "ej5": "https://ufv-es.instructure.com/courses/70362/assignments/579014",   // Ejercicio 5 · Cobertura informativa
+  "vr0": "",   // Video-repaso 0 · La estructura de la noticia
+  "vr1": "",   // Video-repaso 1 · La entradilla
+  "vr2": ""    // Video-repaso 2 · Cabeza de titulación
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();
