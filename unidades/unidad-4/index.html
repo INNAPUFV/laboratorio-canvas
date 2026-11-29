@@ -133,8 +133,8 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* ENLACES: pega entre comillas la dirección de cada recurso.
    Se abren en una pestaña nueva para salir del iframe. Vacío = «Próximamente». */
 const ENLACES = {
-  "dosier":   "",   // Dosier · El estilo periodístico informativo
-  "cuaderno": ""    // Gemini Notebook · Cuaderno de la Unidad 4 (El estilo periodístico de la noticia)
+  "dosier":   "https://ufv-es.instructure.com/courses/70362/files/8410806?module_item_id=1530789",   // Dosier · El estilo periodístico informativo
+  "cuaderno": "https://notebook.google.com/notebook/36e3566d-be10-49a3-98b6-8d4664cc5d18/preview"    // Gemini Notebook · Cuaderno de la Unidad 4 (El estilo periodístico de la noticia)
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();
