@@ -142,9 +142,9 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* ENLACES: pega entre comillas la dirección de cada recurso.
    Se abren en una pestaña nueva para salir del iframe. Vacío = «Próximamente». */
 const ENLACES = {
-  "presentacion": "",   // Presentación · Fundamentos de la noticia
-  "dosier":       "",   // Dosier · La noticia. Criterios de la realidad noticiable
-  "cuaderno":     "https://notebook.google.com/notebook/c2ee80c9-9bea-46b4-8401-86bb9eef2065"   // Gemini Notebook · Cuaderno de la Unidad 2
+  "presentacion": "https://www.canva.com/design/DAFLotL4tZA/QSbosrKECenXsk-ztPIupA/view",   // Presentación · Fundamentos de la noticia
+  "dosier":       "https://ufv-es.instructure.com/courses/70362/files/8410809?module_item_id=1530787",   // Dosier · La noticia. Criterios de la realidad noticiable
+  "cuaderno":     "https://notebook.google.com/notebook/c2ee80c9-9bea-46b4-8401-86bb9eef2065/preview"   // Gemini Notebook · Cuaderno de la Unidad 2
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();

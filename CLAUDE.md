@@ -140,4 +140,4 @@ Piezas autónomas (no usan `ufv.css`; fuentes UFV desde Google Fonts).
 | Carpeta | Pieza | iframe |
 |---|---|---|
 | `unidades/unidad-1/` | Unidad 1 · Los géneros periodísticos | 920 |
-| `unidades/unidad-2/` | Unidad 2 · La noticia: cabecera «NEWS» (GIF → MP4, 0,42 MB frente a 12 MB; imagen fija en el segundo 6); 01 Estudia (Presentación «Fundamentos de la noticia» · Dosier «La noticia. Criterios de la realidad noticiable») y 02 Repasa (solo el cuaderno, a todo el ancho con `.recursos.uno`; enlace `notebook.google.com/notebook/c2ee80c9-…`, el mismo del recordatorio de la Unidad 2). Sin pódcast | 920 |
+| `unidades/unidad-2/` | Unidad 2 · La noticia: cabecera «NEWS» (GIF → MP4, 0,42 MB frente a 12 MB; imagen fija en el segundo 6); 01 Estudia (Presentación «Fundamentos de la noticia» · Dosier «La noticia. Criterios de la realidad noticiable») y 02 Repasa (solo el cuaderno, a todo el ancho con `.recursos.uno`; enlace `notebook.google.com/notebook/c2ee80c9-…/preview`). Presentación en Canva `DAFLotL4tZA/…/view`; dosier `…/files/8410809`. Sin pódcast | 920 |
