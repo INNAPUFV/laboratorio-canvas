@@ -101,7 +101,17 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .topline .label{font-size:10px}
   .ejercicios{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){.fl,.video,.ejercicio{transition:none}}
+/* Banner de repaso: negro puro con filete amarillo, en horizontal */
+.repaso{display:flex;align-items:center;gap:20px;padding:22px 24px;background:var(--ink);color:#fff;border-top:5px solid var(--yellow);text-decoration:none;transition:background .2s}
+.repaso .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.repaso .label{color:var(--yellow)}
+.repaso h3{font:400 clamp(22px,2.8vw,30px)/1.08 'Anton',sans-serif;text-transform:uppercase;margin:0}
+.repaso .ir{color:var(--yellow);flex:none}
+a.repaso[href]:hover{background:#000}
+a.repaso[href]:hover .fl{transform:translate(2px,-2px)}
+a.repaso:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:520px){.repaso{flex-wrap:wrap;gap:14px;padding:18px 16px}.repaso .txt{flex-basis:calc(100% - 90px)}}
+@media(prefers-reduced-motion:reduce){.fl,.video,.ejercicio,.repaso{transition:none}}
 </style>
 </head>
 <body>
@@ -179,36 +189,18 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     </div>
   </section>
 
-  <!-- Video-repasos: los mismos vídeos que hicieron como quiz, para volver a habilitarlos más adelante.
-       Mientras el enlace esté vacío en ENLACES (vr0–vr2), la tarjeta dice «Próximamente». -->
+  <!-- Repaso de las videolecciones: un solo banner que lleva a una página de Canvas con los tres vídeos insertados.
+       Mientras ENLACES.repaso esté vacío, dice «Próximamente». -->
   <section aria-labelledby="s3">
-    <h2 class="seccion" id="s3"><span class="num">03</span>Repasa · Video-repasos</h2>
-    <div class="videos">
-    <a class="video" data-enlace="vr0">
+    <h2 class="seccion" id="s3"><span class="num">03</span>Repasa</h2>
+    <a class="repaso" data-enlace="repaso">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       <span class="txt">
-        <span class="label">Video-repaso 0</span>
-        <h3>La estructura de la noticia</h3>
-        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <span class="label">Videolecciones 0 · 1 · 2</span>
+        <h3>Repaso de las videolecciones</h3>
       </span>
+      <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
     </a>
-    <a class="video" data-enlace="vr1">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="txt">
-        <span class="label">Video-repaso 1</span>
-        <h3>La entradilla</h3>
-        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </span>
-    </a>
-    <a class="video" data-enlace="vr2">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="txt">
-        <span class="label">Video-repaso 2</span>
-        <h3>Cabeza de titulación</h3>
-        <span class="ir">Ver <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </span>
-    </a>
-    </div>
   </section>
 </main>
 
@@ -224,9 +216,7 @@ const ENLACES = {
   "ej3": "https://ufv-es.instructure.com/courses/70362/assignments/579024",   // Ejercicio 3 · Jerarquización y ordenación lógica
   "ej4": "https://ufv-es.instructure.com/courses/70362/assignments/579010",   // Ejercicio 4 · Cobertura de una rueda de prensa
   "ej5": "https://ufv-es.instructure.com/courses/70362/assignments/579014",   // Ejercicio 5 · Cobertura informativa
-  "vr0": "",   // Video-repaso 0 · La estructura de la noticia
-  "vr1": "",   // Video-repaso 1 · La entradilla
-  "vr2": ""    // Video-repaso 2 · Cabeza de titulación
+  "repaso": ""   // Página de Canvas con el repaso de las videolecciones 0, 1 y 2
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();
