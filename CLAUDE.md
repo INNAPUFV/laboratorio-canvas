@@ -151,4 +151,4 @@ Piezas autónomas (no usan `ufv.css`; fuentes UFV desde Google Fonts).
 
 | Carpeta | Pieza | iframe |
 |---|---|---|
-| `liga-actualidad/` | Liga de la Actualidad · clasificación | 1890 |
+| `liga-actualidad/` | Liga de la Actualidad · clasificación (alto medido en la pestaña General, la más larga: 1863 px a 820) | 1900 |
