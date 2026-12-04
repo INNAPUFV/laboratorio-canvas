@@ -126,6 +126,21 @@ a.practica:hover{border-color:var(--ink); border-top-color:var(--ink)}
 .ico.foto{background:var(--stone); overflow:hidden}
 .ico.foto img{width:100%; height:100%; object-fit:cover}
 
+/* Banner ancho de competición: Liga de la Actualidad (04/12/2026).
+   Cuadro amarillo con trofeo · texto · minipodio con los colores del dashboard (2.º carbón, 1.º amarillo, 3.º blanco con filete) · acción */
+.liga{flex-direction:row; align-items:center; gap:14px 22px; flex-wrap:wrap; padding:20px 24px}
+.liga .ico{margin:0}
+.liga .texto{flex:1 1 240px; min-width:0}
+.liga .sub{margin-top:4px}
+.liga .podio{flex:none; display:flex; align-items:flex-end; gap:4px; height:60px}
+.liga .podio span{width:32px; display:flex; justify-content:center; padding-top:5px; font:400 15px/1 var(--f-display);
+  transform-origin:bottom; animation:sube .6s cubic-bezier(.2,.8,.2,1) both}
+.liga .podio .p1{height:60px; background:var(--yellow); animation-delay:.25s}
+.liga .podio .p2{height:42px; background:var(--stone); color:#fff; animation-delay:.1s}
+.liga .podio .p3{height:28px; background:var(--paper); box-shadow:inset 0 0 0 2px var(--ink); animation-delay:.4s}
+@keyframes sube{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+.liga .ir{margin:0; padding:0}
+
 /* Pendientes */
 .pendiente{cursor:default}
 .pendiente .ir{opacity:.55}
@@ -139,7 +154,7 @@ footer .label{font-size:10.5px}
 /* Foco y movimiento */
 a:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
 .oscuro:focus-visible{outline-color:var(--yellow)}
-@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+@media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
 
 /* ---------- Anchos estrechos ----------
    Las tres primeras tarjetas y las parejas se mantienen en fila hasta 520 px,
@@ -163,6 +178,7 @@ a:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
 }
 @media (max-width:520px){
   .g3,.g2{grid-template-columns:1fr}
+  .liga .podio{display:none}
 }
 @media (max-width:420px){
   .topline{flex-wrap:wrap; gap:8px 16px}
@@ -264,6 +280,17 @@ a:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
       <span class="ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
+  <div class="grid">
+    <a class="bloque liga" data-enlace="liga">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5.5a3 3 0 003 4M16 6h2.5a3 3 0 01-3 4"/><path d="M12 13v4M9 20.5h6M10 17h4v3.5h-4z"/></svg></span>
+      <div class="texto">
+        <h3>Liga de la Actualidad</h3>
+        <p class="sub">La clasificación de los tests de Wooclap, jornada a jornada</p>
+      </div>
+      <span class="podio" aria-hidden="true"><span class="p2">2</span><span class="p1">1</span><span class="p3">3</span></span>
+      <span class="ir">Ver la clasificación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
   </section>
 
   <!-- ===== 4 · Resuelve tus dudas ===== -->
@@ -310,7 +337,8 @@ const ENLACES = {
   "ejercicios": "https://ufv-es.instructure.com/courses/70362/pages/ejercicios-y-video-lecciones",   // Ejercicios y videolecciones
   "tutoria":    "https://www.supersaas.es/schedule/tutoriasredaccion/Tutorias_mi%C3%A9rcoles",   // Gestor de citas de tutoría
   "plumia":     "https://ufv-es.instructure.com/courses/70362/pages/plumia",   // PlumIA · Tu copiloto de redacción
-  "acnbot":     "https://gemini.google.com/gem/1wAP9IxNXP2BvCBA4N_yAwYvJ6oged82X?usp=sharing"    // ACN BOT (Gemini)
+  "acnbot":     "https://gemini.google.com/gem/1wAP9IxNXP2BvCBA4N_yAwYvJ6oged82X?usp=sharing",    // ACN BOT (Gemini)
+  "liga":       ""    // Liga de la Actualidad: de momento, enlace compartido de Gemini; con alias, la página de Canvas con el dashboard
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || "").trim();
