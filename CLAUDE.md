@@ -152,4 +152,4 @@ Piezas autónomas (no usan `ufv.css`; fuentes UFV desde Google Fonts).
 
 | Carpeta | Pieza | iframe |
 |---|---|---|
-| `liga-actualidad/` | Liga de la Actualidad · clasificación (alto medido en la pestaña General, la más larga: 1863 px a 820) | 1900 |
+| `liga-actualidad/` | Liga de la Actualidad · clasificación (alto medido en la pestaña General, la más larga: 2276 px a 820, desde el 04/12/2026 con «Los que más suben/bajan») | 2310 |
