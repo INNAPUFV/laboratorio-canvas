@@ -72,7 +72,7 @@
   .prog i{display:block;height:100%;background:var(--ink)}
 
   /* Podio */
-  .podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:10px;margin-top:6px;min-height:270px}
+  .podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:10px;margin:6px auto 0;min-height:270px;max-width:680px}
   .step{text-align:center}
   .step .medal{font-size:26px;display:block}
   .step .who{font:400 clamp(15px,2.2vw,21px)/1.1 var(--f-display);text-transform:uppercase;margin-top:4px;white-space:nowrap}
@@ -84,6 +84,19 @@
   .s1 .who{font-size:clamp(18px,2.8vw,27px)}
   .grow{animation:grow .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
   @keyframes grow{from{transform:scaleY(.15);opacity:0}to{transform:none;opacity:1}}
+
+  /* Los que más suben / bajan (barras en HTML: el texto mantiene su tamaño real) */
+  .card h2 .flecha{display:inline-block;width:1.3em}
+  .movers{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .mvr{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 12px;font-size:15.5px;cursor:default}
+  .mvr .who{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mvr .track{grid-column:1/-1;height:16px}
+  .mvr .bh{height:100%;min-width:8px;border-radius:0 3px 3px 0;animation:growx .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+  .mvr .bh.up{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+  .mvr .bh.dn{background:var(--stone)}
+  .mvr .val{font-weight:800;font-size:14.5px;white-space:nowrap}
+  .mvr .val small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+  @keyframes growx{from{transform:scaleX(.1);opacity:0}to{transform:none;opacity:1}}
 
   /* Tablas */
   .tools{display:flex;gap:10px;margin-bottom:12px}
@@ -168,16 +181,21 @@
   <!-- CLASIFICACIÓN -->
   <section id="general" class="on">
     <div class="grid g4" id="tiles"></div>
-    <div class="grid g2" style="margin-top:16px">
+    <div class="card" style="margin-top:16px">
+      <h2>Podio provisional</h2>
+      <p class="sub" id="podsub"></p>
+      <div class="podium" id="podium"></div>
+    </div>
+    <div class="grid g2e" style="margin-top:16px">
       <div class="card">
-        <h2>Podio provisional</h2>
-        <p class="sub" id="podsub"></p>
-        <div class="podium" id="podium"></div>
-      </div>
-      <div class="card">
-        <h2>Los que más suben</h2>
+        <h2><span class="flecha" aria-hidden="true">▲</span>Los que más suben</h2>
         <p class="sub" id="upsub">Puestos ganados respecto a la jornada anterior</p>
         <div id="climbers"></div>
+      </div>
+      <div class="card">
+        <h2><span class="flecha" aria-hidden="true">▼</span>Los que más bajan</h2>
+        <p class="sub" id="dnsub">Puestos perdidos respecto a la jornada anterior</p>
+        <div id="fallers"></div>
       </div>
     </div>
     <div class="card" style="margin-top:16px">
@@ -307,17 +325,33 @@ function barrasH(items, etiqueta, valorTxt, tipHtml, W = 520, rowH = 32, x0 = 11
   return s;
 }
 
-/* ---------- los que más suben ---------- */
-(function(){
-  const box = $('#climbers');
+/* ---------- los que más suben / bajan ---------- */
+function movers(sel, subSel, sube){
+  const box = $(sel);
   if (J.length < 2) { box.innerHTML = '<div class="empty">Aparecerá a partir de la segunda jornada.</div>'; return; }
-  $('#upsub').textContent = `Puestos ganados respecto a la ${J[J.length - 2].id}`;
-  const ups = CL.filter(p => p.prev && p.prev > p.pos).map(p => ({...p, v: p.prev - p.pos})).sort((a, b) => b.v - a.v || a.pos - b.pos).slice(0, 6);
-  if (!ups.length) { box.innerHTML = '<div class="empty">Nadie ha subido esta vez.</div>'; return; }
-  const s = barrasH(ups, p => p.alias, p => `▲ ${p.v} · ahora ${p.pos}.º`, p => `<b>${esc(p.alias)}</b>Del ${p.prev}.º al ${p.pos}.º (+${p.v})`, 460, 36, 104, 120);
-  s.setAttribute('aria-label', 'Alumnos que más puestos han subido');
-  box.append(s);
-})();
+  $(subSel).textContent = `Puestos ${sube ? 'ganados' : 'perdidos'} respecto a la ${J[J.length - 2].id}`;
+  const lista = CL.filter(p => p.prev && (sube ? p.prev > p.pos : p.pos > p.prev))
+    .map(p => ({...p, v: Math.abs(p.prev - p.pos)}))
+    .sort((a, b) => b.v - a.v || a.pos - b.pos).slice(0, 6);
+  if (!lista.length) { box.innerHTML = `<div class="empty">Nadie ha ${sube ? 'subido' : 'bajado'} esta vez.</div>`; return; }
+  const max = Math.max(...lista.map(p => p.v)), flecha = sube ? '▲' : '▼';
+  const ul = document.createElement('div');
+  ul.className = 'movers'; ul.setAttribute('role', 'list');
+  ul.setAttribute('aria-label', `Alumnos que más puestos han ${sube ? 'subido' : 'bajado'}`);
+  lista.forEach((p, i) => {
+    const r = document.createElement('div');
+    r.className = 'mvr'; r.setAttribute('role', 'listitem');
+    r.innerHTML = `<span class="who">${esc(p.alias)}</span>
+      <span class="val">${flecha} ${p.v}<small>ahora ${p.pos}.º</small></span>
+      <span class="track"><span class="bh ${sube ? 'up' : 'dn'}" style="display:block;width:${Math.max(4, 100 * p.v / max)}%;animation-delay:${i * 0.06}s"></span></span>`;
+    r.onmousemove = e => showTip(e, `<b>${esc(p.alias)}</b>Del ${p.prev}.º al ${p.pos}.º (${sube ? '+' : '−'}${p.v})`);
+    r.onmouseleave = hideTip;
+    ul.append(r);
+  });
+  box.append(ul);
+}
+movers('#climbers', '#upsub', true);
+movers('#fallers', '#dnsub', false);
 
 /* ---------- tabla general ---------- */
 function mov(p){
