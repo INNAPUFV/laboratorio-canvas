@@ -173,8 +173,8 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
       <span class="label">Podio provisional · Tras 4 de 12 jornadas</span>
       <div class="podio" aria-hidden="true"><span class="p2">2</span><span class="p1">1</span><span class="p3">3</span></div>
       <div class="datos"><span>Aciertos medios: <b>6,5 / 10</b></span><span>Próxima jornada: <b>5 de febrero</b></span></div>
-      <a class="boton" data-enlace="liga" href="#" aria-label="Ver la clasificación en Gemini (se abre en una pestaña nueva)">Ver la clasificación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <p class="nota-boton">Se abre en Gemini con tu cuenta de la UFV.</p>
+      <a class="boton" data-enlace="liga" href="#" aria-label="Ver la clasificación (se abre en una pestaña nueva)">Ver la clasificación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <p class="nota-boton">Se abre con tu cuenta de la UFV.</p>
     </section>
   </div>
 
@@ -314,7 +314,7 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
 <script>
 /* Enlaces (pestaña nueva) */
 const ENLACES = {
-  "liga": "https://gemini.google.com/share/d/1kYkAsOrmMHnwUcv2yJmMCtssRiSznWvv?usp=sharing"   // Clasificación con nombres (Canvas de Gemini, cuentas UFV)
+  "liga": "https://sites.google.com/ufv.es/ligadeactualidad/full-page-embed"   // Clasificación con nombres (Google Sites, cuentas UFV)
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();
