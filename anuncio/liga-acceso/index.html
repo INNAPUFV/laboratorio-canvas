@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- No indexar en buscadores -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<title>Liga de la Actualidad · La clasificación, en Canvas | Narrativa Periodística I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:wght@400;600;700;800&display=swap">
+<link rel="preload" href="../../assets/fonts/CooperHewitt-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Identidad de marca de la asignatura: Anton · Cooper Hewitt · Open Sans; amarillo + negro puro.
+   Banner de un solo mensaje: hubo problemas de acceso a la clasificación y ya se ve en Canvas. */
+@font-face{font-family:'Cooper Hewitt'; src:url('../../assets/fonts/CooperHewitt-Heavy.woff2') format('woff2'); font-weight:800; font-display:swap}
+:root{--yellow:#FDDA48;--ink:#0F1010;--paper:#fff;
+  --f-display:'Anton',Impact,sans-serif;--f-label:'Cooper Hewitt','Open Sans',Arial,sans-serif;--f-body:'Open Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:auto;padding:10px}
+.label{font-family:var(--f-label);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;line-height:1.3;margin:0}
+
+/* Llena el alto del iframe (500) en ordenador; en móvil cabe entero, con el botón a la vista */
+.banner{display:grid;grid-template-columns:1.3fr 1fr;min-height:min(480px,calc(100vh - 20px))}
+.mensaje{background:var(--yellow);padding:clamp(24px,4vw,42px);display:flex;flex-direction:column;justify-content:center}
+.mensaje h1{font:400 clamp(36px,6vw,66px)/1.16 var(--f-display);text-transform:uppercase;margin:12px 0 0;text-wrap:balance}
+.mensaje p:not(.label){margin:16px 0 0;max-width:46ch;font-size:clamp(16px,2.1vw,19px);line-height:1.5}
+.mensaje strong{font-weight:800}
+.mensaje p.privado{margin-top:14px;padding-top:12px;border-top:2px solid var(--ink);font-size:14.5px}
+
+.podio-caja{background:var(--ink);color:#fff;padding:clamp(24px,3.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.podio-caja .label{color:var(--yellow);text-align:center}
+.podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;flex:1 1 172px;min-height:172px;max-height:300px}
+.podio span{flex:0 1 88px;display:flex;justify-content:center;padding-top:10px;font:400 38px/1 var(--f-display);transform-origin:bottom}
+.podio .p1{height:100%;background:var(--yellow);color:var(--ink)}
+.podio .p2{height:71%;background:#fff;color:var(--ink)}
+.podio .p3{height:49%;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+.ver .podio span{animation:sube .7s cubic-bezier(.2,.8,.2,1) both}
+.ver .podio .p3{animation-delay:.1s} .ver .podio .p2{animation-delay:.35s} .ver .podio .p1{animation-delay:.6s}
+@keyframes sube{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.boton{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--yellow);color:var(--ink);text-decoration:none;
+  font:800 13.5px/1.25 var(--f-label);letter-spacing:.12em;text-transform:uppercase;transition:background .15s}
+.boton svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.boton:hover{background:#fff}
+.boton:hover svg{transform:translate(2px,-2px)}
+.boton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media(max-width:640px){
+  main{padding:6px}
+  .banner{grid-template-columns:1fr;min-height:0}
+  .mensaje{padding:18px 18px 16px}
+  .mensaje h1{font-size:clamp(27px,8.6vw,46px);margin-top:6px}
+  .mensaje p:not(.label){margin-top:8px;font-size:15px;line-height:1.42}
+  .mensaje p.privado{margin-top:10px;padding-top:8px;font-size:13px}
+  .podio-caja{padding:14px 18px 18px;gap:10px}
+  .podio{flex:none;height:74px;min-height:0}
+  .podio span{font-size:22px;padding-top:6px}
+  .boton{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ver *{animation:none !important}
+  .boton,.boton svg{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="banner" id="banner" aria-labelledby="titulo">
+    <div class="mensaje">
+      <p class="label">Liga de la Actualidad</p>
+      <h1 id="titulo">Ahora sí: ya podéis ver la clasificación</h1>
+      <p>Había <strong>problemas de acceso</strong> y algunos no podíais entrar. Ya está resuelto: ahora <strong>todos podéis verla en Canvas</strong>, con vuestro usuario de siempre.</p>
+      <p class="privado">Aparecen vuestros nombres: no la compartáis fuera de clase.</p>
+    </div>
+    <div class="podio-caja">
+      <p class="label">Podio provisional · 4.ª jornada</p>
+      <div class="podio" aria-hidden="true"><span class="p2">2</span><span class="p1">1</span><span class="p3">3</span></div>
+      <a class="boton" href="https://ufv-es.instructure.com/courses/70362/files/8911991?wrap=1" target="_blank" rel="noopener noreferrer" aria-label="Ver la clasificación en Canvas (se abre en una pestaña nueva)">Ver la clasificación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+  </section>
+</main>
+<script>
+/* El podio sube una vez, al verse */
+(function () {
+  const b = document.getElementById('banner');
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { b.classList.add('ver'); io.disconnect(); } }, {threshold: .3});
+  io.observe(b);
+})();
+</script>
+</body>
+</html>
