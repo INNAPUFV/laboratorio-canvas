@@ -174,7 +174,7 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
       <div class="podio" aria-hidden="true"><span class="p2">2</span><span class="p1">1</span><span class="p3">3</span></div>
       <div class="datos"><span>Aciertos medios: <b>6,5 / 10</b></span><span>Próxima jornada: <b>5 de febrero</b></span></div>
       <a class="boton" data-enlace="liga" href="#" aria-label="Ver la clasificación (se abre en una pestaña nueva)">Ver la clasificación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <p class="nota-boton">Se abre con tu cuenta de la UFV.</p>
+      <p class="nota-boton">Se abre en Canvas, con tu usuario de siempre.</p>
     </section>
   </div>
 
@@ -314,11 +314,12 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
 <script>
 /* Enlaces (pestaña nueva) */
 const ENLACES = {
-  "liga": "https://sites.google.com/ufv.es/ligadeactualidad?usp=sharing"   // Clasificación con nombres (Google Sites, cuentas UFV)
+  "liga": ""   // Archivo «liga_para_canvas.html» en Archivos de Canvas (solo matriculados). Vacío = el botón no se muestra
 };
 document.querySelectorAll('[data-enlace]').forEach(a => {
   const url = (ENLACES[a.dataset.enlace] || '').trim();
   if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  else { a.style.display = 'none'; const n = a.parentNode.querySelector('.nota-boton'); if (n) n.style.display = 'none'; }
 });
 
 /* 34 asientos: 19 se vacían (orden fijo, no corresponde a ningún alumno concreto) */
