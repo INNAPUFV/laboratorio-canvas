@@ -18,7 +18,8 @@
 /* Identidad de marca de la asignatura (guía unificada v2.8): Anton · Cooper Hewitt · Open Sans.
    Dos mensajes en uno: 1) resultados de la Jornada 4 y podio provisional (amarillo + negro puro);
    2) aviso del profesor por la poca participación: animación (la clase se vacía y la cara se enfada)
-   y consecuencias en bloque de corrección (rojo suave + banda en Rojo ACN). */
+   y consecuencias en bloque de corrección (rojo suave + banda en Rojo ACN).
+   Cierre: felicitación de Navidad (negro puro + amarillo): la estrella llega al Belén y baja hasta el Niño. */
 @font-face{font-family:'Cooper Hewitt'; src:url('../../assets/fonts/CooperHewitt-Heavy.woff2') format('woff2'); font-weight:800; font-display:swap}
 @font-face{font-family:'Cooper Hewitt'; src:url('../../assets/fonts/CooperHewitt-Light.woff2') format('woff2'); font-weight:300; font-display:swap}
 :root{--yellow:#FDDA48;--ink:#0F1010;--stone:#393836;--paper:#fff;--red:#FF5757;--red-soft:#FFDDDD;--muted:#676762;--line:#D9D9D3;--practice:#FAFAF8;
@@ -66,7 +67,7 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
   padding:clamp(20px,3.4vw,34px) clamp(20px,4vw,40px);background:var(--practice);border:1px solid var(--line);border-top:5px solid var(--ink)}
 .escena{width:100%;height:auto;display:block;overflow:visible}
 .eyebrow{color:var(--muted)}
-.enfado h2{font:400 clamp(30px,4.6vw,52px)/1.04 var(--f-display);text-transform:uppercase;margin:6px 0 12px}
+.enfado h2{font:400 clamp(30px,4.6vw,52px)/1.04 var(--f-display);text-transform:uppercase;margin:6px 0 12px;text-wrap:balance}
 .enfado h2 .num{color:var(--red)}
 .enfado p{font-size:clamp(15px,1.7vw,17px);line-height:1.6;margin:0 0 10px;max-width:560px}
 .enfado p:last-of-type{margin-bottom:0}
@@ -117,6 +118,24 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
 .cierre{margin:16px 0 0;font-size:clamp(15px,1.7vw,17px);line-height:1.55}
 .cierre strong{font-weight:800}
 
+/* ---------- Cierre: felicitación de Navidad ---------- */
+.navidad{margin-top:14px;background:var(--ink);color:#fff;text-align:center;overflow:hidden}
+.belen{display:block;width:100%;height:auto;aspect-ratio:800/420}
+.belen .cielo circle{fill:#fff}
+.navidad.play .cielo .brilla{animation:titila 1.6s ease-in-out 5 both}
+@keyframes titila{0%,100%{opacity:.75}50%{opacity:.15}}
+.felicita{padding:6px 20px clamp(26px,4vw,38px)}
+.felicita h2{font:400 clamp(31px,5.6vw,58px)/1.06 var(--f-display);text-transform:uppercase;margin:0}
+.felicita h2 span{color:var(--yellow)}
+.felicita p{font:800 clamp(17px,2.5vw,25px)/1.2 var(--f-label);text-transform:uppercase;letter-spacing:.2em;margin:14px 0 0}
+.felicita h2,.felicita p,.felicita .repetir{transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+.felicita p{transition-delay:.7s}
+.felicita .repetir{transition-delay:1.5s;margin-top:22px;background:transparent;color:#fff;border-color:#8A8983}
+.felicita .repetir:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.felicita .repetir:focus-visible{outline-color:var(--yellow)}
+.navidad.espera .felicita h2,.navidad.espera .felicita p{opacity:0;transform:translateY(14px);transition:none}
+.navidad.espera .felicita .repetir{opacity:0;visibility:hidden;transition:none}
+
 .foot{margin-top:14px;display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:.045em}
 .foot span{font-family:var(--f-label);font-weight:800;text-transform:uppercase}
 
@@ -129,11 +148,12 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
   .escena{max-width:300px;margin:0 auto}
   .enfado p{margin-left:auto;margin-right:auto}
   .lista{grid-template-columns:1fr}
+  .belen{height:300px;aspect-ratio:auto}
 }
 @media(prefers-reduced-motion:reduce){
   .play *,.ver *{animation:none !important}
   .repetir{display:none}
-  .boton,.boton svg{transition:none}
+  .boton,.boton svg,.felicita *{transition:none !important}
 }
 </style>
 </head>
@@ -184,8 +204,8 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
     </svg>
     <div>
       <div class="eyebrow label">Un aviso del profesor</div>
-      <h2 class="titular" id="aviso">Hoy solo jugasteis <span class="num" id="contador">15</span> de 34</h2>
-      <p>Entre la clase de primera hora y la nuestra había un hueco, y muchos aprovechasteis para <strong>iros a casa</strong>. La semana pasada jugasteis 33. No me ha gustado nada.</p>
+      <h2 class="titular" id="aviso">El pasado viernes solo jugasteis <span class="num" id="contador">15</span> de 34</h2>
+      <p>Entre la clase de primera hora y la nuestra había un hueco, y muchos aprovechasteis para <strong>iros a casa</strong>. Una semana antes habíais jugado 33. No me ha gustado nada.</p>
       <p>La liga, como la asignatura, se juega en el aula y premia a quien está. Irse tiene un precio.</p>
       <button class="repetir" type="button" id="repetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Volver a ver</button>
     </div>
@@ -196,11 +216,96 @@ main{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,40px) 24px}
     <h2 id="consecuencias-t">Irse a casa también puntúa… en contra</h2>
     <ul class="lista">
       <li><span class="cifra">0</span><p><strong>Puntos de liga en la Jornada 4</strong> para quien no jugó. Con solo jugar se suma al menos 1.</p></li>
-      <li><span class="cifra"><i>▼</i>1</span><p><strong>Comodín menos.</strong> De 12 jornadas cuentan tus 10 mejores: solo hay 2 de margen, y quien faltó hoy ya ha gastado uno.</p></li>
+      <li><span class="cifra"><i>▼</i>1</span><p><strong>Comodín menos.</strong> De 12 jornadas cuentan tus 10 mejores: solo hay 2 de margen, y quien faltó el pasado viernes ya ha gastado uno.</p></li>
       <li><span class="cifra">8</span><p><strong>Jornadas como mínimo.</strong> Quien ya no pueda llegar pasa al final de la clasificación.</p></li>
       <li><span class="cifra">−1</span><p><strong>Punto en la nota final</strong> para los 3 últimos de la liga. Los 3 primeros suman +1.</p></li>
     </ul>
-    <p class="cierre">Esta semana han bajado puestos <strong>19 alumnos</strong>. Después de Navidad no hay excusas: <strong>el viernes 5 de febrero os quiero a todos en clase</strong>.</p>
+    <p class="cierre">En esta jornada han bajado puestos <strong>19 alumnos</strong>. Después de Navidad no hay excusas: <strong>el viernes 5 de febrero os quiero a todos en clase</strong>.</p>
+  </section>
+
+  <!-- Cierre: felicitación de Navidad. El dibujo, por defecto, es el estado final -->
+  <section class="navidad" id="navidad" aria-labelledby="navidad-t">
+    <svg class="belen" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Animación: una estrella cruza la noche, llega al Belén y baja hasta quedarse junto al Niño Jesús, con María y José">
+      <defs>
+        <radialGradient id="g-luz"><stop offset="0" stop-color="#FDDA48" stop-opacity=".85"/><stop offset=".4" stop-color="#FDDA48" stop-opacity=".32"/><stop offset="1" stop-color="#FDDA48" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-estrella"><stop offset="0" stop-color="#FFF3B8" stop-opacity=".9"/><stop offset=".35" stop-color="#FDDA48" stop-opacity=".35"/><stop offset="1" stop-color="#FDDA48" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-rayo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDDA48" stop-opacity=".6"/><stop offset="1" stop-color="#FDDA48" stop-opacity=".08"/></linearGradient>
+        <linearGradient id="g-suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2D29"/><stop offset="1" stop-color="#0F1010"/></linearGradient>
+        <path id="ruta" d="M-50 150 C 90 20 280 14 400 82"/>
+      </defs>
+      <g class="cielo" id="cielo"></g>
+
+      <!-- Colinas y pueblo de Belén -->
+      <path d="M0 322 Q110 268 236 316 T420 330 T600 312 Q710 272 800 318 V420 H0Z" fill="#1D1C1A"/>
+      <g fill="#2C2B28">
+        <path d="M40 318 V276 H82 V318Z M78 318 V262 H112 V318Z M84 262 a11 11 0 0 1 22 0Z M110 318 V284 H150 V318Z M160 318 V290 H192 V318Z"/>
+        <path d="M618 316 V282 H654 V316Z M652 316 V258 H690 V316Z M658 258 a13 13 0 0 1 26 0Z M688 316 V276 H728 V316Z M734 318 V288 H768 V318Z"/>
+      </g>
+      <g fill="#FDDA48">
+        <path d="M56 290 h6 v9 h-6z M92 276 h6 v10 h-6z M124 296 h6 v8 h-6z M172 300 h6 v8 h-6z M632 294 h6 v9 h-6z M668 272 h6 v10 h-6z M704 288 h6 v9 h-6z M748 300 h6 v8 h-6z"/>
+      </g>
+      <path d="M0 366 Q200 350 400 364 T800 362 V420 H0Z" fill="url(#g-suelo)"/>
+
+      <!-- Portal -->
+      <path d="M240 372 V220 L400 152 L560 220 V372Z" fill="#171614"/>
+      <circle id="luz" cx="400" cy="306" r="185" fill="url(#g-luz)"/>
+      <g stroke="#77746B" stroke-linecap="round" fill="none">
+        <path d="M240 372 V222 M560 372 V222" stroke-width="11"/>
+        <path d="M206 236 L400 150 L594 236" stroke-width="13" stroke-linejoin="round"/>
+        <path d="M240 258 L274 211 M560 258 L526 211" stroke-width="6"/>
+      </g>
+
+      <path id="rayo" d="M392 262 H408 L452 326 H348Z" fill="url(#g-rayo)"/>
+
+      <g id="figuras">
+        <!-- María, de rodillas -->
+        <g>
+          <circle cx="322" cy="258" r="25" fill="none" stroke="#FDDA48" stroke-width="2"/>
+          <path d="M320 236 C301 236 296 252 296 270 C294 304 276 344 264 374 H352 C354 352 350 338 345 322 C341 306 343 290 340 276 C341 250 336 236 320 236Z" fill="#F4F2EA"/>
+          <path d="M334 284 C342 308 340 330 346 374 H312 C316 336 318 308 322 284Z" fill="#C8C5BA"/>
+          <circle cx="327" cy="262" r="12.5" fill="#FFE6A3"/>
+          <path d="M327 263 q3.5 2.8 7 0" fill="none" stroke="#0F1010" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M308 296 Q322 318 350 300" fill="none" stroke="#F4F2EA" stroke-width="13" stroke-linecap="round"/>
+          <path d="M350 301 L361 290" stroke="#FFE6A3" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
+        <!-- José, de pie e inclinado -->
+        <g>
+          <path d="M530 206 V374" stroke="#A29E92" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="484" cy="222" r="26" fill="none" stroke="#FDDA48" stroke-width="2"/>
+          <path d="M486 240 C466 246 460 274 458 306 L450 374 H528 C526 326 520 264 504 246Z" fill="#8F8C82"/>
+          <path d="M490 240 C510 246 524 280 530 374 H500 C502 320 498 276 480 244Z" fill="#B9B6AB"/>
+          <path d="M486 200 C470 200 467 212 468 224 L474 244 H506 C506 226 506 200 486 200Z" fill="#B9B6AB"/>
+          <circle cx="480" cy="224" r="13" fill="#FFE6A3"/>
+          <path d="M467.500 227 C468 246 478 252 485 248 C493 244 494 234 492.500 227 C486 233 474 233 467.500 227Z" fill="#4A4843"/>
+          <path d="M471 223 q3.500 2.800 7 0" fill="none" stroke="#0F1010" stroke-width="1.800" stroke-linecap="round"/>
+          <path d="M498 264 Q508 290 529 284" fill="none" stroke="#B9B6AB" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="530" cy="284" r="5.500" fill="#FFE6A3"/>
+        </g>
+        <!-- El Niño en el pesebre -->
+        <g>
+          <path d="M370 344 L436 376 M430 344 L364 376" stroke="#77746B" stroke-width="7" stroke-linecap="round"/>
+          <path d="M352 330 L344 314 M362 328 L358 312 M374 328 L372 314 M396 328 L398 314 M418 328 L422 313 M434 328 L442 311 M446 330 L456 316" stroke="#FDDA48" stroke-width="3.500" stroke-linecap="round"/>
+          <circle id="aureola" cx="377" cy="305" r="20" fill="#FDDA48" fill-opacity=".25" stroke="#FDDA48" stroke-width="2.500"/>
+          <path d="M386 298 C404 292 432 300 442 316 Q444 330 430 330 H386 Q374 314 386 298Z" fill="#fff"/>
+          <path d="M400 296 L392 328 M418 299 L408 328 M434 307 L424 328" stroke="#C8C5BA" stroke-width="2.200"/>
+          <circle cx="377" cy="306" r="12.500" fill="#FFE6A3"/>
+          <path d="M369.500 307 q2.700 2.400 5.400 0 M379 307 q2.700 2.400 5.400 0 M374 312.500 q3 2.300 6 0" fill="none" stroke="#0F1010" stroke-width="1.500" stroke-linecap="round"/>
+          <path d="M344 324 H456 L442 354 H358Z" fill="#A29E92"/>
+          <path d="M350 337 H450" stroke="#77746B" stroke-width="2.500"/>
+        </g>
+      </g>
+
+      <g id="estela" fill="#FDDA48"></g>
+      <g id="estrella" transform="translate(400 238) scale(.8)">
+        <circle r="74" fill="url(#g-estrella)"/>
+        <path d="M0 -38 L5 -13 L15 -15 L13 -5 L29 0 L13 5 L15 15 L5 13 L0 42 L-5 13 L-15 15 L-13 5 L-29 0 L-13 -5 L-15 -15 L-5 -13Z" fill="#FFE98A"/>
+      </g>
+    </svg>
+    <div class="felicita">
+      <h2 id="navidad-t">La Navidad regala <span>Esperanza</span></h2>
+      <p>Feliz Navidad</p>
+      <button class="repetir" type="button" id="repetir-navidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Volver a ver</button>
+    </div>
   </section>
 
   <footer class="foot"><span>Narrativa Periodística I · Liga de la Actualidad</span><span>Observa · Selecciona · Contrasta · Redacta</span></footer>
@@ -258,6 +363,58 @@ document.querySelectorAll('[data-enlace]').forEach(a => {
   };
   observa(document.getElementById('podio-caja'), () => document.getElementById('podio-caja').classList.add('ver'), .4);
   observa(caja, reproducir, .5);
+})();
+
+/* Felicitación: la estrella cruza el cielo (0–3,8 s), se detiene sobre el portal y baja hasta el Niño (4,5–6,6 s);
+   la luz crece y aparece el mensaje. Con prefers-reduced-motion se queda el dibujo final, ya con el mensaje. */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+  const caja = $('navidad'), ruta = $('ruta'), estrella = $('estrella'), estela = $('estela');
+  const LLEGA = 3800, BAJA = 4500, FIN = 6600, N = 30, largo = ruta.getTotalLength();
+  const suave = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, entre = p => Math.min(1, Math.max(0, p));
+
+  let s = 11; const azar = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const punto = (g, x, y, r, o) => { const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('opacity', o); g.appendChild(c); return c; };
+  for (let i = 0; i < 46; i++) {
+    const c = punto($('cielo'), (azar() * 800).toFixed(1), (8 + azar() * 240).toFixed(1), (.8 + azar() * 1.1).toFixed(2), (.3 + azar() * .5).toFixed(2));
+    if (i % 4 === 0) { c.setAttribute('class', 'brilla'); c.style.animationDelay = (azar() * 1.5).toFixed(2) + 's'; }
+  }
+  const cola = Array.from({length: N}, (_, i) => punto(estela, 0, 0, 9 * (1 - i / N), 0));
+
+  function lugar(ms) {
+    if (ms < LLEGA) { const q = ruta.getPointAtLength(largo * suave(entre(ms / LLEGA))); return [q.x, q.y]; }
+    return [400, 82 + 156 * suave(entre((ms - BAJA) / (FIN - BAJA)))];
+  }
+  function pinta(ms) {
+    const [x, y] = lugar(ms), baja = suave(entre((ms - BAJA) / (FIN - BAJA)));
+    estrella.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1 - .2 * baja).toFixed(3)})`);
+    cola.forEach((c, i) => { const [a, b] = lugar(ms - (i + 1) * 24);
+      c.setAttribute('cx', a.toFixed(1)); c.setAttribute('cy', b.toFixed(1));
+      c.setAttribute('opacity', ms >= FIN + N * 24 ? 0 : (.5 * (1 - i / N)).toFixed(2)); });
+    const cerca = entre((ms - 2600) / 1200) * .3 + baja * .7;   // primero se adivina el portal; después lo ilumina
+    $('luz').setAttribute('opacity', cerca.toFixed(3));
+    $('figuras').setAttribute('opacity', (.4 + .6 * cerca).toFixed(3));
+    $('rayo').setAttribute('opacity', entre((ms - FIN + 500) / 700).toFixed(3));
+    $('aureola').setAttribute('opacity', entre((ms - FIN + 700) / 700).toFixed(3));
+  }
+  let vez = 0;
+  function reproducir() {
+    const mia = ++vez, t0 = performance.now();
+    caja.classList.remove('play'); caja.classList.add('espera'); void caja.offsetWidth; caja.classList.add('play');
+    (function paso() {
+      if (mia !== vez) return;
+      const ms = performance.now() - t0; pinta(ms);
+      if (ms >= FIN) caja.classList.remove('espera');
+      if (ms < FIN + 1000) requestAnimationFrame(paso);
+    })();
+  }
+  $('repetir-navidad').addEventListener('click', reproducir);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) { reproducir(); return; }
+  caja.classList.add('espera'); pinta(0);
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }, {threshold: .45});
+  io.observe(caja);
 })();
 </script>
 </body>
